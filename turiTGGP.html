@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelWorld - Туристическая компания</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .search-input {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* Destinations */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+        }
+
+        .destinations {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .destination-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .destination-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .destination-content {
+            padding: 20px;
+        }
+
+        .destination-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .destination-desc {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .destination-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .destination-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background-color: var(--light);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--dark);
+        }
+
+        /* About */
+        .about {
+            background-color: white;
+            padding: 80px 0;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--light);
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        /* Services */
+        .services {
+            padding: 80px 0;
+            background-color: #f5f7fa;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+        }
+
+        .testimonial-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: 30px;
+            padding: 20px 0;
+            scrollbar-width: thin;
+        }
+
+        .testimonial-card {
+            min-width: 350px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Contact */
+        .contact {
+            padding: 80px 0;
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: none;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .contact-form input::placeholder, .contact-form textarea::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-icon:hover {
+            background-color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            nav ul {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                order: 3;
+                margin-top: 20px;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .auth-buttons {
+                margin-left: auto;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .search-box {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-globe-americas"></i>
+                    <span>The Great Good Place</span>
+                </div>
+                
+                <div class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#destinations">Направления</a></li>
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#services">Услуги</a></li>
+                        <li><a href="#testimonials">Отзывы</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">Вход</button>
+                    <button class="btn btn-primary">Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Откройте для себя мир с The Great Good Place</h1>
+            <p>Мы предлагаем лучшие туры по России и за рубежом. От пляжного отдыха до экстремальных приключений - у нас есть все для вашего идеального отпуска.</p>
+            
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="Куда хотите поехать?">
+                <input type="date" class="search-input" placeholder="Дата вылета">
+                <input type="number" class="search-input" placeholder="Ночей" min="1">
+                <select class="search-input">
+                    <option value="">Тип отдыха</option>
+                    <option value="beach">Пляжный</option>
+                    <option value="excursion">Экскурсионный</option>
+                    <option value="active">Активный</option>
+                    <option value="ski">Горнолыжный</option>
+                </select>
+                <button class="btn btn-accent">Найти туры</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations -->
+    <section id="destinations">
+        <div class="container">
+            <h2 class="section-title">Популярные направления</h2>
+            <p class="section-subtitle">Откройте для себя лучшие места для отдыха в России и по всему миру</p>
+            
+            <div class="destinations">
+                <!-- Россия -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1547448415-9eb5b8c5d14e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Сочи" class="destination-img">
+                    <div class="destination-content">
+                        <h3 class="destination-title">Сочи, Россия</h3>
+                        <p class="destination-desc">Черноморское побережье, горы и современные курорты. Идеально для круглогодичного отдыха.</p>
+                        <div class="destination-price">от 25 000 ₽</div>
+                        <button class="btn btn-primary">Подробнее</button>
+                        <div class="destination-tags">
+                            <span class="tag">Пляжный отдых</span>
+                            <span class="tag">Горнолыжный</span>
+                            <span class="tag">Экскурсии</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Турция -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Анталия" class="destination-img">
+                    <div class="destination-content">
+                        <h3 class="destination-title">Анталия, Турция</h3>
+                        <p class="destination-desc">Теплое море, песчаные пляжи и система "все включено". Отличный выбор для семейного отдыха.</p>
+                        <div class="destination-price">от 45 000 ₽</div>
+                        <button class="btn btn-primary">Подробнее</button>
+                        <div class="destination-tags">
+                            <span class="tag">Все включено</span>
+                            <span class="tag">Пляжный отдых</span>
+                            <span class="tag">Семейный</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Байкал -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1559666647-32e66a0516b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Байкал" class="destination-img">
+                    <div class="destination-content">
+                        <h3 class="destination-title">Озеро Байкал</h3>
+                        <p class="destination-desc">Самое глубокое озеро в мире с кристально чистой водой. Уникальная природа и активный отдых.</p>
+                        <div class="destination-price">от 35 000 ₽</div>
+                        <button class="btn btn-primary">Подробнее</button>
+                        <div class="destination-tags">
+                            <span class="tag">Активный отдых</span>
+                            <span class="tag">Экотуризм</span>
+                            <span class="tag">Природа</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Таиланд -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Пхукет" class="destination-img">
+                    <div class="destination-content">
+                        <h3 class="destination-title">Пхукет, Таиланд</h3>
+                        <p class="destination-desc">Тропический рай с белоснежными пляжами, лазурным морем и богатой культурой.</p>
+                        <div class="destination-price">от 65 000 ₽</div>
+                        <button class="btn btn-primary">Подробнее</button>
+                        <div class="destination-tags">
+                            <span class="tag">Экзотика</span>
+                            <span class="tag">Пляжный отдых</span>
+                            <span class="tag">Дайвинг</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Камчатка -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1508182314998-3bd49473002f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Камчатка" class="destination-img">
+                    <div class="destination-content">
+                        <h3 class="destination-title">Камчатка, Россия</h3>
+                        <p class="destination-desc">Вулканы, гейзеры и дикая природа. Для любителей экстремального туризма и приключений.</p>
+                        <div class="destination-price">от 70 000 ₽</div>
+                        <button class="btn btn-primary">Подробнее</button>
+                        <div class="destination-tags">
+                            <span class="tag">Экстрим</span>
+                            <span class="tag">Природа</span>
+                            <span class="tag">Трекинг</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ОАЭ -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Дубай" class="destination-img">
+                    <div class="destination-content">
+                        <h3 class="destination-title">Дубай, ОАЭ</h3>
+                        <p class="destination-desc">Современный мегаполис с роскошными отелями, шопингом и развлечениями на любой вкус.</p>
+                        <div class="destination-price">от 55 000 ₽</div>
+                        <button class="btn btn-primary">Подробнее</button>
+                        <div class="destination-tags">
+                            <span class="tag">Шопинг</span>
+                            <span class="tag">Роскошь</span>
+                            <span class="tag">Городской отдых</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">О нашей компании</h2>
+            <p class="section-subtitle">The Great Good Place - это более 15 лет успешной работы на туристическом рынке</p>
+            
+            <div class="about-content">
+                <div>
+                    <h3>Почему выбирают нас?</h3>
+                    <p>Мы специализируемся на организации туров по России и за рубежом. Наша команда профессионалов подберет для вас идеальный вариант отдыха, учитывая все ваши пожелания и бюджет.</p>
+                    <p>Сотрудничаем только с проверенными туроператорами и отелями. Гарантируем лучшие цены и качественный сервис.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-number">15+</div>
+                            <div>лет на рынке</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">50+</div>
+                            <div>стран</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">10 000+</div>
+                            <div>довольных клиентов</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">24/7</div>
+                            <div>поддержка</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="О нас" style="width:100%; border-radius:10px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Наши услуги</h2>
+            <p class="section-subtitle">Мы предлагаем полный спектр туристических услуг</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>Авиабилеты</h3>
+                    <p>Подбор и бронирование авиабилетов по лучшим ценам от всех авиакомпаний.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3>Отели</h3>
+                    <p>Бронирование отелей, апартаментов и вилл по всему миру.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <h3>Визовая поддержка</h3>
+                    <p>Помощь в оформлении виз в любые страны мира.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Аренда авто</h3>
+                    <p>Аренда автомобилей в любой точке мира на выгодных условиях.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-umbrella-beach"></i>
+                    </div>
+                    <h3>Пакетные туры</h3>
+                    <p>Готовые туры "все включено" в лучшие курорты мира.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <h3>Круизы</h3>
+                    <p>Морские и речные круизы по России и за рубежом.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Отзывы наших клиентов</h2>
+            <p class="section-subtitle">Что говорят о нас путешественники</p>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Отдыхали семьей в Сочи через TravelWorld. Все было организовано прекрасно: трансфер, отель, экскурсии. Дети в восторге! Обязательно обратимся еще."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ИК</div>
+                        <div>
+                            <h4>Ирина Ковалева</h4>
+                            <p>Санкт-Петербург</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Впервые бронировали тур онлайн. Очень удобный сайт, понятный интерфейс. Менеджер перезвонил через 10 минут после заявки, ответил на все вопросы. Тур в Турцию превзошел ожидания!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">АС</div>
+                        <div>
+                            <h4>Алексей Смирнов</h4>
+                            <p>Москва</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Путешествовали по Камчатке с группой. Организация на высшем уровне: гиды, питание, проживание. Спасибо за незабываемые впечатления! Рекомендую эту компанию."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ОМ</div>
+                        <div>
+                            <h4>Ольга Морозова</h4>
+                            <p>Екатеринбург</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Планировали медовый месяц в Дубае. Сотрудники The Great Good Place учли все наши пожелания и предложили отличный вариант. Отдых получился просто сказочным! Спасибо!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ДН</div>
+                        <div>
+                            <h4>Дмитрий и Наталья</h4>
+                            <p>Новосибирск</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color:white;">Свяжитесь с нами</h2>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Контакты</h3>
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>Москва, ул. Тверская, д. 10</div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <div>8 (800) 555-35-35</div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div>info@thegreatgoodplaced.ru</div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <div>Пн-Пт: 9:00-21:00, Сб-Вс: 10:00-18:00</div>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Оставить заявку</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="email" placeholder="Ваш email" required>
+                        <input type="tel" placeholder="Ваш телефон">
+                        <textarea placeholder="Ваше сообщение" rows="4" required></textarea>
+                        <button type="submit" class="btn btn-accent">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <h4>The Great Good Place</h4>
+                    <p>Лучшие туры по России и за рубежом. Мы делаем ваши путешествия незабываемыми!</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Направления</h4>
+                    <ul>
+                        <li><a href="#">Россия</a></li>
+                        <li><a href="#">Европа</a></li>
+                        <li><a href="#">Азия</a></li>
+                        <li><a href="#">Америка</a></li>
+                        <li><a href="#">Африка</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Типы отдыха</h4>
+                    <ul>
+                        <li><a href="#">Пляжный</a></li>
+                        <li><a href="#">Экскурсионный</a></li>
+                        <li><a href="#">Активный</a></li>
+                        <li><a href="#">Горнолыжный</a></li>
+                        <li><a href="#">Лечебный</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Полезные ссылки</h4>
+                    <ul>
+                        <li><a href="#">О компании</a></li>
+                        <li><a href="#">Акции</a></li>
+                        <li><a href="#">Блог о путешествиях</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 The Great Good Place. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                if(this.getAttribute('href') === '#') return;
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if(mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                    }
+                }
+            });
+        });
+        
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // In a real application, here would be AJAX request to server
+            alert('Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.');
+            contactForm.reset();
+        });
+        
+        // Simple testimonial slider
+        const testimonialSlider = document
